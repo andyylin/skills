@@ -205,6 +205,23 @@ Key fields:
 - `recording_type` - 1=voice note, 2=voice meeting, 3=text note
 - `tags` - Array of tag objects with `name` field
 
+### AI creations / summaries
+
+Some Voicenotes surfaces expose AI-generated artifacts such as summaries, action items, or custom prompt outputs via a `creations[]` array on the recording object. A typical shape looks like:
+
+```json
+{
+  "type": "team-summary",
+  "markdown_content": "## Meeting Overview\n..."
+}
+```
+
+If/when the OpenClaw integration exposes `creations`, agents should prefer those structured AI outputs (for example `type: "team-summary"`) over fuzzy semantic-search matching when extracting summaries or follow-up tasks.
+
+At the time of writing, the documented `open-claw` recording example above does not include `creations`, so callers should handle both shapes:
+- `creations[]` present → use it directly
+- `creations[]` absent → fall back to transcript-based handling or semantic search
+
 **Create Note Response:**
 
 ```json
